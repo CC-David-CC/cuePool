@@ -1,0 +1,80 @@
+.cuepool-app {
+  --cue-bg: #151b21;
+  --cue-panel: #1c242c;
+  --cue-line: #384551;
+  --cue-text: #eef2f5;
+  --cue-muted: #b8c5d0;
+  --cue-accent: #9fe1cd;
+  display: flex;
+  flex-direction: column;
+  background: var(--cue-bg);
+  color: var(--cue-text);
+  font: 14px/1.45 system-ui, sans-serif;
+  container-type: inline-size;
+  min-height: 0;
+}
+.cuepool-app [hidden] { display: none !important; }
+.cuepool-toolbar, .cuepool-cue-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 12px;
+}
+.cuepool-toolbar { background: var(--cue-panel); border-bottom: 1px solid var(--cue-line); }
+.cuepool-app button, .cuepool-app input, .cuepool-app select, .cuepool-app textarea {
+  background: var(--cue-bg);
+  border: 1px solid var(--cue-line);
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+  padding: 5px 8px;
+}
+.cuepool-app button { min-height: 32px; }
+.cuepool-app button:disabled, .cuepool-app fieldset:disabled { opacity: .62; }
+.cuepool-app :focus-visible { outline: 2px solid var(--cue-accent); outline-offset: 1px; }
+.cuepool-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.cuepool-rundown, .cuepool-editor { min-width: 0; overflow: auto; }
+.cuepool-rundown { border-inline-end: 1px solid var(--cue-line); }
+.cuepool-app table { border-collapse: collapse; width: 100%; }
+.cuepool-app th, .cuepool-app td {
+  border-bottom: 1px solid var(--cue-line);
+  padding: 5px 10px;
+  text-align: start;
+}
+.cuepool-app th { color: var(--cue-muted); }
+.cuepool-app td button { width: 100%; text-align: start; overflow-wrap: anywhere; }
+.cuepool-app button[data-child] { margin-inline-start: 8px; width: calc(100% - 8px); }
+.cuepool-app button[aria-current] { border-color: var(--cue-accent); color: var(--cue-accent); }
+.cuepool-editor { padding: 12px; }
+.cuepool-app label { display: grid; gap: 4px; margin: 0 0 9px; min-width: 0; }
+.cuepool-app input, .cuepool-app select, .cuepool-app textarea { min-width: 0; box-sizing: border-box; }
+.cuepool-app input[type=checkbox] { justify-self: start; width: 18px; height: 18px; }
+.cuepool-app fieldset { border: 1px solid var(--cue-line); padding: 8px 10px 3px; margin: 0; min-width: 0; }
+.cuepool-settings { display: grid; grid-template-columns: 1fr 1fr max-content; gap: 8px; }
+.cuepool-preview {
+  background: #080b0e;
+  margin: 10px 0;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 1.4em/1.4 system-ui, sans-serif;
+}
+.cuepool-empty, .cuepool-note { margin: 8px 12px; color: var(--cue-muted); }
+.cuepool-note { margin-inline: 0; }
+.cuepool-status {
+  background: var(--cue-panel);
+  border-top: 1px solid var(--cue-line);
+  padding: 6px 12px;
+  color: var(--cue-accent);
+}
+@container (max-width: 580px) {
+  .cuepool-board { display: block; }
+  .cuepool-rundown { border-inline-end: 0; border-bottom: 1px solid var(--cue-line); max-height: 45%; }
+  .cuepool-editor { overflow: visible; }
+}

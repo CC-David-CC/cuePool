@@ -612,6 +612,7 @@ fn default_true() -> bool {
 /// the same name they cannot discover each other (discovery skips same-named
 /// peers) and a remote GO addressed to that name fires on all of them at once.
 /// The bare name remains the fallback for a host with no usable hostname.
+#[cfg(not(target_arch = "wasm32"))]
 fn default_node_name() -> String {
     gethostname::gethostname()
         .into_string()
@@ -619,6 +620,10 @@ fn default_node_name() -> String {
         .map(|host| host.trim().trim_end_matches(".local").to_string())
         .filter(|host| !host.is_empty())
         .unwrap_or_else(|| "CuePool".into())
+}
+#[cfg(target_arch = "wasm32")]
+fn default_node_name() -> String {
+    "CuePool".into()
 }
 fn default_msc_port() -> i32 {
     6004

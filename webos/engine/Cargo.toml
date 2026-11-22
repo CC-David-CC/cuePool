@@ -1,0 +1,21 @@
+[package]
+name = "cuepool-webos"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cuepool-core = { path = "../../crates/cuepool-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+wasm-bindgen = "=0.2.129"
+
+[patch.crates-io]
+rustjay-lighting = { path = "vendor/rustjay-lighting" }

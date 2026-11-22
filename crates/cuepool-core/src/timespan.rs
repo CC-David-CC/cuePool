@@ -105,6 +105,9 @@ impl Timespan {
         let (secs, frac_nanos) = if let Some((s, f)) = sec_part.split_once('.') {
             let secs: u64 = s.parse().ok()?;
             // Pad fractional to 7 digits (C# ticks are 100ns = 7 digits)
+            if f.len() > 7 {
+                return None;
+            }
             let frac_padded = format!("{:0<7}", f);
             let frac: u64 = frac_padded.parse().ok()?;
             let nanos = (frac * 100) as u32; // 7 digits -> nanos (but this is approximate)
@@ -113,7 +116,11 @@ impl Timespan {
             (sec_part.parse().ok()?, 0u32)
         };
 
-        let total_secs = days * 86_400 + hours * 3_600 + mins * 60 + secs;
+        let total_secs = days
+            .checked_mul(86_400)?
+            .checked_add(hours.checked_mul(3_600)?)?
+            .checked_add(mins.checked_mul(60)?)?
+            .checked_add(secs)?;
         let dur = Duration::new(total_secs, frac_nanos);
         Some(Self(dur))
     }
@@ -166,7 +173,9 @@ impl<'de> Deserialize<'de> for Timespan {
             where
                 E: serde::de::Error,
             {
-                Ok(Timespan::from_secs_f64(v))
+                Duration::try_from_secs_f64(v)
+                    .map(Timespan)
+                    .map_err(E::custom)
             }
 
             fn visit_u64<E>(self, v: u64) -> Result<Self::Value, E>
