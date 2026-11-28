@@ -56,7 +56,10 @@
 .cuepool-app input, .cuepool-app select, .cuepool-app textarea { min-width: 0; box-sizing: border-box; }
 .cuepool-app input[type=checkbox] { justify-self: start; width: 18px; height: 18px; }
 .cuepool-app fieldset { border: 1px solid var(--cue-line); padding: 8px 10px 3px; margin: 0; min-width: 0; }
-.cuepool-settings { display: grid; grid-template-columns: 1fr 1fr max-content; gap: 8px; }
+.cuepool-settings { display: flex; flex-wrap: wrap; column-gap: 8px; }
+.cuepool-settings > label:has(select) { flex: 1 1 8em; }
+/* Allow room for the fractional time and input padding before wrapping. */
+.cuepool-settings > label:has(input[type="text"]) { flex: 1 1 13em; }
 .cuepool-preview {
   background: #080b0e;
   margin: 10px 0;
